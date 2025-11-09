@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TastyBite - Recipe Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- top navbar -->
+  <nav>
+    <h1>🍴 TastyBite</h1>
+    <ul>
+      <li onclick="scrollToSection('home')">Home</li>
+      <li onclick="scrollToSection('recipes')">Recipes</li>
+      <li onclick="scrollToSection('add')">Add Recipe</li>
+      <li onclick="scrollToSection('about')">About</li>
+      <li onclick="scrollToSection('contact')">Contact</li>
+    </ul>
+    <div class="toggle-btn" onclick="toggleTheme()">🌙</div>
+  </nav>
+
+  <!-- hero section -->
+  <section class="hero" id="home">
+    <h2>Cook. Eat. Repeat.</h2>
+    <p>Explore hundreds of easy and tasty recipes from around the world!</p>
+    <button class="btn" onclick="scrollToSection('recipes')">Explore Recipes</button>
+  </section>
+
+  <!-- recipes -->
+  <section id="recipes">
+    <h2 class="section-title">Popular Recipes</h2>
+    <div style="text-align:center;">
+      <button class="btn" onclick="randomRecipe()">🎲 Suggest Me a Recipe</button>
+    </div>
+    <div class="recipe-grid" id="recipeContainer"></div>
+  </section>
+
+  <!-- add recipe -->
+  <section id="add">
+    <h2 class="section-title">Add Your Recipe</h2>
+    <form id="recipeForm">
+      <input type="text" id="name" placeholder="Recipe Name" required>
+      <input type="text" id="image" placeholder="Image URL" required>
+      <textarea id="desc" placeholder="Description" required></textarea>
+      <input type="text" id="ingredients" placeholder="Ingredients (comma separated)" required>
+      <button type="submit" class="btn">Add Recipe</button>
+    </form>
+  </section>
+
+  <!-- about section -->
+  <section class="about" id="about">
+    <h2>About TastyBite</h2>
+    <p>TastyBite is a small food recipe site made to share and explore dishes loved by people everywhere.</p>
+  </section>
+
+  <!-- contact form -->
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Have feedback or suggestions? We'd love to hear from you.</p>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- recipe detail modal -->
+  <div class="modal" id="recipeModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <h2 id="modalTitle"></h2>
+      <img id="modalImg" src="">
+      <p id="modalDesc"></p>
+      <h3>Ingredients:</h3>
+      <ul id="modalIngredients"></ul>
+    </div>
+  </div>
+
+  <footer>© 2025 TastyBite | Made with ❤️ by Food Lovers</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
